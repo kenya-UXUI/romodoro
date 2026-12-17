@@ -8,7 +8,7 @@ Es un sitio estático: un solo `index.html` sin dependencias ni paso de compilac
 
 ```
 index.html              La app completa (HTML, CSS y JS)
-bg/                     Fotos de fondo (Unsplash)
+bg/                     Fotos de fondo (Unsplash) y navidad.svg, ilustración propia
 icon.svg, icon-*.png    Iconos de la app
 apple-touch-icon.png    Icono para iPhone / iPad
 manifest.webmanifest    Permite instalarla como app (PWA)
@@ -22,13 +22,18 @@ supabase/               Guía y tabla para activar la sincronización (no se pub
 
 La app muestra un solo espacio a la vez. Se cambia con el menú superior (inferior en el móvil).
 
-- **Enfoque:** el reloj y una tarjeta con Tareas o Notas. Al pulsar «Empezar» entra el modo enfoque: solo quedan el reloj, la tarea actual y «Pausar».
+- **Enfoque:** el reloj, con pestañas para Romodoro, Descanso corto y Descanso largo, y una tarjeta con Tareas o Notas. Al pulsar «Empezar» entra el modo enfoque: solo quedan el reloj, la tarea actual y «Pausar».
 - **Pausa activa:** en grande, la pausa que toca; debajo, la otra, la semana y los ejercicios sueltos.
 - **Relajación:** seis actividades y la cuenta atrás del descanso. Abrir una actividad inicia el descanso. Si interrumpes un enfoque para descansar, al volver lo retomas donde iba.
 
 Al terminar un enfoque aparece una pantalla para elegir: descansar, seguir enfocándote o, si es la hora, hacer la pausa activa. Progreso, mascota, paisaje, ajustes y atajos están en el botón de menú.
 
 Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
+
+## Paisajes y reloj flotante
+
+- **Paisaje:** se elige en el menú. «Navidad» trae nieve, que se puede apagar, y se mantiene en todos los espacios y con cualquier sonido. Se activa sola una vez por temporada, del 1 de diciembre al 6 de enero, y al terminar vuelve el paisaje anterior. Si la persona elige otro, se respeta. Las fechas están en `season()`.
+- **Reloj flotante:** una ventana pequeña que queda encima de las demás. Usa Document Picture-in-Picture, disponible en Chrome y Edge de escritorio; en los demás navegadores el botón no aparece.
 
 ## Registro y sincronización
 
