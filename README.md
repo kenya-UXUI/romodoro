@@ -1,6 +1,6 @@
 # Romodoro
 
-Temporizador de enfoque estilo pomodoro (roiback + pomodoro) con tareas, notas tipo post-it, sonidos ambiente lo-fi, paisajes de fondo, una mascota que pasea por la interfaz y una sala de pausa con juegos (bloques, puzzle, memoria) y relajación (respiración guiada, plástico de burbujas, piano de lluvia).
+Temporizador de enfoque estilo pomodoro (roiback + pomodoro) con tareas, notas tipo post-it, sonidos ambiente lo-fi, paisajes de fondo, una mascota que vive en la sala de relajación, pausas activas con ejercicios guiados y una sala de relajación con juegos (bloques, puzzle, memoria) y actividades tranquilas (respiración guiada, plástico de burbujas, piano de lluvia).
 
 Es un sitio estático: un solo `index.html` sin dependencias ni paso de compilación. Todo lo que guarda cada persona (tareas, notas, progreso, mascota, ajustes) vive en `localStorage` de su navegador.
 
@@ -14,7 +14,30 @@ apple-touch-icon.png    Icono para iPhone / iPad
 manifest.webmanifest    Permite instalarla como app (PWA)
 og.jpg                  Imagen al compartir el enlace
 vercel.json             Caché y cabeceras para Vercel
+bocetos/                Bocetos de diseño (no se publican, ver .vercelignore)
 ```
+
+## Espacios
+
+La app muestra un solo espacio a la vez. Se cambia con el menú superior (inferior en el móvil).
+
+- **Enfoque:** el reloj y una tarjeta con Tareas o Notas. Al pulsar «Empezar» entra el modo enfoque: solo quedan el reloj, la tarea actual y «Pausar».
+- **Pausa activa:** en grande, la pausa que toca; debajo, la otra, la semana y los ejercicios sueltos.
+- **Relajación:** seis actividades y la cuenta atrás del descanso. Abrir una actividad inicia el descanso. Si interrumpes un enfoque para descansar, al volver lo retomas donde iba.
+
+Al terminar un enfoque aparece una pantalla para elegir: descansar, seguir enfocándote o, si es la hora, hacer la pausa activa. Progreso, mascota, paisaje, ajustes y atajos están en el botón de menú.
+
+Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
+
+## Pausa activa
+
+Dos rutinas guiadas de unos 6 minutos, de lunes a viernes a las 9:00 a. m. y a las 3:00 p. m. (hora del equipo de cada persona), más 13 ejercicios sueltos. Un personaje dibujado en SVG hace cada movimiento al ritmo de la guía.
+
+- El aviso aparece durante la hora siguiente a cada horario y solo si Romodoro está abierto. Las notificaciones del navegador son opcionales.
+- Al empezar, el temporizador se detiene; al salir, continúa donde estaba.
+- Cada pausa se marca como hecha al terminar la guía o a mano, con la casilla «Ya la hice». Se reinicia cada día.
+- Al terminar, el coach felicita a la persona y le muestra sus pausas de la semana y su racha. Los mensajes están en `CHEERS`.
+- Para cambiar horarios o rutinas, edita `SLOTS` en `index.html`. Para cambiar ejercicios, tiempos o textos, edita `EX`.
 
 ## Probar en local
 

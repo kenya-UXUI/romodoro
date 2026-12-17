@@ -2,7 +2,7 @@
   "name": "romodoro",
   "version": "1.0.0",
   "private": true,
-  "description": "Temporizador de enfoque estilo pomodoro con sala de pausa, sonidos lo-fi y mascota.",
+  "description": "Temporizador de enfoque estilo pomodoro con sala de relajación, sonidos lo-fi y mascota.",
   "scripts": {
     "dev": "npx --yes serve .",
     "deploy": "npx --yes vercel --prod"

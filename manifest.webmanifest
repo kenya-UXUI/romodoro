@@ -1,7 +1,7 @@
 {
   "name": "Romodoro",
   "short_name": "Romodoro",
-  "description": "Temporizador de enfoque con sonidos lo-fi, paisajes, mascota y sala de pausa.",
+  "description": "Temporizador de enfoque con sonidos lo-fi, paisajes, mascota y sala de relajación.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",
