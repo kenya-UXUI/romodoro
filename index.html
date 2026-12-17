@@ -53,7 +53,14 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .lands button:first-child{grid-column:1/-1}.lands button:first-child i{height:104px;background-position:80% 88%}
 .lands [aria-pressed=true] i{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px rgba(0,0,0,.45)}
 .snt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500}
-.snt[hidden]{display:none}.snt input{width:22px;height:22px;margin:0;accent-color:var(--tom)}
+.snt[hidden]{display:none}
+.avis{border:0;border-top:1px solid rgba(255,255,255,.16);margin:4px 0 0;padding:12px 0 0;display:grid;gap:2px;min-width:0}.avis legend{padding:0;float:left;width:100%;margin-bottom:4px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.avr{display:flex;align-items:center;justify-content:space-between;gap:10px}.avr .ghost{min-height:40px;padding:8px 16px;font-size:14px;background:rgba(255,255,255,.14)}
+.avh{margin:0 0 0 32px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.75)}
+/* aviso visible al terminar: la pantalla tiembla tres veces */
+body.zum main{animation:zum .5s ease-in-out 3}
+@keyframes zum{0%,100%{transform:none}15%{transform:translateX(-14px) rotate(-.6deg)}30%{transform:translateX(12px) rotate(.5deg)}45%{transform:translateX(-9px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){body.zum main{animation:zfl .5s ease-in-out 3}@keyframes zfl{50%{filter:brightness(1.6)}}}.snt input{width:22px;height:22px;margin:0;accent-color:var(--tom)}
 .time b{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .sndlist button{display:flex;align-items:center;gap:12px;border:0;background:none;color:#fff;border-radius:14px;padding:8px;text-align:left;min-height:60px}
 .sndlist button:hover,.sndlist button:focus-visible{background:rgba(255,255,255,.08)}
@@ -613,7 +620,13 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
             <label for="c-long">Descanso largo (min)<input id="c-long" type="number" min="1" max="60" inputmode="numeric"></label>
             <label for="c-every">Largo cada<input id="c-every" type="number" min="2" max="8" inputmode="numeric"></label>
             <label for="c-goal">Meta diaria (romodoros)<input id="c-goal" type="number" min="1" max="20" inputmode="numeric"></label>
-          </div></div></details>
+          </div>
+          <fieldset class="avis"><legend>Al terminar cada tiempo</legend>
+            <div class="avr"><label class="snt"><input type="checkbox" id="alson">Sonar una alarma</label><button class="ghost" id="altest" type="button">Probar</button></div>
+            <label class="snt"><input type="checkbox" id="alzum">Temblar la pantalla<span class="avs" id="alvib"> y vibrar</span></label>
+            <label class="snt" id="alnl"><input type="checkbox" id="alnot">Mostrar una notificación</label>
+            <p class="avh" id="alnh">Te avisa aunque estés en otra ventana.</p>
+          </fieldset></div></details>
         <details name="mp"><summary class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg>Atajos de teclado</summary>
           <div class="mb"><div class="keysl"><kbd>Espacio</kbd><span>Empezar o pausar el tiempo</span><kbd>S</kbd><span>Ir al descanso o volver al enfoque</span><kbd>R</kbd><span>Reiniciar el tiempo</span><kbd>M</kbd><span>Silenciar el ambiente</span><kbd>N</kbd><span>Escribir una tarea nueva</span></div></div></details>
         <p class="crd" id="credit"></p>
@@ -790,6 +803,14 @@ let S,mode='focus',left=0,run=false,endAt=0,tid=0,ac=null,gtab='',sp='focus',pic
 function beepInit(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05)}
 function chime(up){if(!ac)return;try{const t=ac.currentTime;(up?[523,659,784]:[784,659,523]).forEach((f,i)=>tone(f,t+i*.18,.5,.22))}catch(e){}}
+/* alarma al terminar un tiempo: tres rondas de campanas (sube al acabar el enfoque, baja al acabar el descanso) */
+const AL={end:0,n:[]};
+function bell(f,t,v,keep){for(const [m,g] of [[1,v],[2,v*.32],[3.01,v*.12]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.0008,t+1.4/m);o.connect(e);e.connect(ac.destination);o.start(t);o.stop(t+1.5);if(keep)keep.push(o)}}
+function alarm(up,at,keep){if(!ac||S.alarmOff)return;try{const t=Math.max(at||0,ac.currentTime);for(let k=0;k<3;k++)(up?[523,659,784,1047]:[1047,784,659,523]).forEach((f,i)=>bell(f,t+k*1.7+i*.16,.2,keep))}catch(e){}}
+function alarmOff(){AL.n.forEach(o=>{try{o.stop(0)}catch(e){}});AL.n=[];AL.end=0}
+/* al arrancar o pausar el reloj se deja la alarma lista en el reloj del audio */
+function alarmSync(){if(!run||!ac||ac.state!=='running'||S.alarmOff){if(AL.end&&(!run||AL.end!==endAt))alarmOff();return}if(AL.end===endAt)return;alarmOff();const s=(endAt-Date.now())/1000;if(s<.3)return;AL.end=endAt;alarm(mode==='focus',ac.currentTime+s,AL.n)}
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>{if(run&&(!ac||ac.state!=='running')){beepInit();setTimeout(alarmSync,60)}},true));
 function sfx(k){if(!ac||S.sfxOff)return;try{const t=ac.currentTime;
   if(k==='tap')tone(300+Math.random()*40,t,.06,.012);
   else if(k==='clear')[523,659,784].forEach((f,i)=>tone(f,t+i*.07,.3,.045));
@@ -947,13 +968,20 @@ function setMode(m){mode=m;picked=false;left=dur(m);run=false;clearInterval(tid)
 function toggle(){if(run){left=Math.max(0,Math.ceil((endAt-Date.now())/1000));run=false;clearInterval(tid)}else{beepInit();if(left<=0)left=dur(mode);endAt=Date.now()+left*1000;run=true;tid=setInterval(tick,250);if(mode==='focus'){const t=S.tasks.find(x=>x.id===S.active&&isOpen(x));if(t&&t.s!=='prog'){setSt(t,'prog');renderTasks()}}}paint();saveTm()}
 function tick(){left=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(left<=0)finish();else paintTime()}
 function creditFocus(){rollDay();const day=today(),hk=S.dev+'|'+day;S.count++;S.cyc++;S.hist=S.hist||{};S.hist[day]=(S.hist[day]||0)+1;S.hx[hk]=(S.hx[hk]||0)+1;const t=S.tasks.find(x=>x.id===S.active&&isOpen(x));if(t){t.n++;t.d=t.d||{};t.d[hk]=(t.d[hk]||0)+1}save();renderTasks()}
-function saveTm(){if(!S)return;S.tm={mode,left,run,endAt,pk:picked};save()}
+function saveTm(){if(!S)return;S.tm={mode,left,run,endAt,pk:picked};save();alarmSync()}
 function restoreTm(tm){if(!tm||!LBL[tm.mode])return;
   if(tm.run&&tm.endAt<=Date.now()){if(tm.mode==='focus'){creditFocus();setMode(restMode());showSp('end')}else{mode=tm.mode;toFocus()}return}
   setMode(tm.mode);picked=!!tm.pk;if(tm.run){endAt=tm.endAt;left=Math.max(1,Math.ceil((endAt-Date.now())/1000));run=true;tid=setInterval(tick,250)}else if(tm.left>0)left=Math.min(tm.left,dur(mode));paint();saveTm();if(mode!=='focus')showSp(picked?'focus':run?'relax':left>=dur(mode)?'end':'focus')}
-function finish(){clearInterval(tid);run=false;
-  if(mode==='focus'){chime(true);creditFocus();dato(true);S.held=0;setMode(restMode());showSp('end');$('#endt').focus({preventScroll:true})}
-  else{chime(false);toFocus();showSp('focus')}}
+function finish(){clearInterval(tid);run=false;const pre=AL.end===endAt;AL.n=[];AL.end=0;endAlert(mode==='focus',pre);
+  if(mode==='focus'){creditFocus();dato(true);S.held=0;setMode(restMode());showSp('end');$('#endt').focus({preventScroll:true})}
+  else{toFocus();showSp('focus')}}
+/* aviso al terminar: alarma (si no quedó programada), temblor o vibración, notificación y título que parpadea si la pestaña está escondida */
+let zumT=0,ttlT=0,zumP=false;
+function zum(){if(S.zumOff)return;if(document.hidden){zumP=true;return}document.body.classList.remove('zum');void document.body.offsetWidth;document.body.classList.add('zum');clearTimeout(zumT);zumT=setTimeout(()=>document.body.classList.remove('zum'),1600);try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function endAlert(up,pre){if(!pre)alarm(up);zum();const n=up?S.cfg[restMode()]:0,ti=up?'Terminó tu enfoque':'Se acabó el descanso',tx=up?`Toca descansar ${n} ${n===1?'minuto':'minutos'}.`:'Tu siguiente enfoque te espera.';
+  if(S.act.notif&&window.Notification&&Notification.permission==='granted')try{const x=new Notification(ti,{body:tx,icon:'/icon-192.png',tag:'romodoro-fin',renotify:true});x.onclick=()=>{window.focus();x.close()}}catch(e){}
+  if(document.hidden){clearInterval(ttlT);let k=0;ttlT=setInterval(()=>{document.title=++k%2?'⏰ '+ti:'Romodoro'},1000)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(ttlT){clearInterval(ttlT);ttlT=0;paintTime()}if(zumP){zumP=false;setTimeout(zum,250)}});
 const restMode=()=>mode!=='focus'?mode:S.cyc>=S.cfg.every?'long':'short';
 /* al descansar a mitad de un enfoque se guarda lo que faltaba (S.held) para retomarlo */
 function startRest(){beepInit();if(mode==='focus'){if(run)toggle();S.held=left<dur('focus')?left:0;setMode(restMode())}if(!run)toggle()}
@@ -1406,6 +1434,11 @@ $('#go').addEventListener('click',toggle);
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pickMode(b.dataset.m)});
 $('#reset').addEventListener('click',resetTm);
 const LIM={focus:[1,120],short:[1,60],long:[1,60],every:[2,8],goal:[1,20]};
+function alUI(){$('#alson').checked=!S.alarmOff;$('#alzum').checked=!S.zumOff;$('#alvib').hidden=!navigator.vibrate||!matchMedia('(pointer:coarse)').matches;const N=window.Notification;$('#alnl').hidden=$('#alnh').hidden=!N;if(!N)return;const no=N.permission==='denied';$('#alnot').checked=!no&&N.permission==='granted'&&!!S.act.notif;$('#alnot').disabled=no;$('#alnh').textContent=no?'Tu navegador las tiene bloqueadas: actívalas en los permisos de este sitio.':'Te avisa aunque estés en otra ventana. Romodoro debe seguir abierto.'}
+$('#alson').addEventListener('change',e=>{S.alarmOff=!e.target.checked;save();alarmSync()});
+$('#alzum').addEventListener('change',e=>{S.zumOff=!e.target.checked;save()});
+$('#altest').addEventListener('click',()=>{beepInit();const o=S.alarmOff;S.alarmOff=false;alarm(true);S.alarmOff=o;const z=S.zumOff;S.zumOff=false;zum();S.zumOff=z});
+$('#alnot').addEventListener('change',async e=>{beepInit();if(!e.target.checked)S.act.notif=false;else S.act.notif=Notification.permission==='granted'||(await Notification.requestPermission())==='granted';save();alUI();actUI()});
 Object.keys(LIM).forEach(k=>{const el=$('#c-'+k);el.addEventListener('change',()=>{let v=Math.round(+el.value)||S.cfg[k];v=Math.min(LIM[k][1],Math.max(LIM[k][0],v));el.value=v;S.cfg[k]=v;if(!run)left=dur(mode);save();paint()})});
 
 /* ---------- sala de relajación ---------- */
@@ -1777,7 +1810,7 @@ function actTick(){if(!S)return;rollDay();actUI();const k=Object.keys(SLOTS).fin
 $('#ainvgo').addEventListener('click',()=>actStart($('#ainv').dataset.k));
 $('#ainvz').addEventListener('click',()=>{S.act.snooze=Date.now()+10*60*1000;save();actTick()});
 $('#ainvx').addEventListener('click',()=>{S.act.skip=today()+$('#ainv').dataset.k;save();actTick()});
-$('#anotif').addEventListener('click',async()=>{beepInit();if(Notification.permission==='granted')S.act.notif=!S.act.notif;else S.act.notif=(await Notification.requestPermission())==='granted';save();actUI()});
+$('#anotif').addEventListener('click',async()=>{beepInit();if(Notification.permission==='granted')S.act.notif=!S.act.notif;else S.act.notif=(await Notification.requestPermission())==='granted';save();actUI();alUI()});
 $('#anext').addEventListener('click',()=>showSp('activa'));
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(b)actStart(b.dataset.slot)});
 $('#slots').addEventListener('change',e=>{const k=e.target.dataset.done;if(!k)return;beepInit();actMark(k,e.target.checked);if(e.target.checked)sfx('pair');actTick();$(`[data-done="${k}"]`).focus()});
@@ -1831,7 +1864,7 @@ function start(d){
   if(!S.dev){S.dev=newDev();S.hx={};for(const k in S.hist)if(S.hist[k])S.hx[S.dev+'|'+k]=S.hist[k]}
   S.tasks.forEach(t=>{if(t.done&&!t.f&&t.id>=10)t.f='-'});ySh=ySigs(yFlat());
   if(S.vol==null)S.vol=55;$('#vol').value=S.vol;sndUI();gsndUI();
-  Object.keys(LIM).forEach(k=>{$('#c-'+k).value=S.cfg[k]});
+  Object.keys(LIM).forEach(k=>{$('#c-'+k).value=S.cfg[k]});alUI();
   if(!(Number.isInteger(S.bg)&&BG[S.bg]))S.bg=Math.floor(Math.random()*NAV);seasonBg();showBg(S.bg);dato();
   renderTasks();renderNotes();newT(true);buildThumbs();pzNew();if(S.memBest&&!S.memBests){S.memBests={viajes:S.memBest}}if(MSETS[S.mset])mset=S.mset;memThemes();memNew();if(BREATH[S.bset])bset=S.bset;bsetUI();bubNew();sizeT();const tm0=S.tm;setMode('focus');showSp('focus');restoreTm(tm0);save();if(SYON){yUI();syncNow()}
   addEventListener('resize',sizeT);requestAnimationFrame(loop);

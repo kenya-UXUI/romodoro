@@ -36,6 +36,10 @@ Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
 - **Paisaje:** se elige en el menú. «Navidad» trae nieve, que se puede apagar, y se mantiene en todos los espacios y con cualquier sonido. Se activa sola una vez por temporada, del 1 de diciembre al 6 de enero, y al terminar vuelve el paisaje anterior. Si la persona elige otro, se respeta. Las fechas están en `season()`.
 - **Temporizador flotante:** una ventana pequeña que queda encima de las demás. Usa Document Picture-in-Picture, disponible en Chrome y Edge de escritorio; en los demás navegadores el botón no aparece.
 
+## Aviso al terminar
+
+Cuando acaba un enfoque o un descanso suena una alarma de campanas (tres rondas), la pantalla tiembla y, en celulares Android, el teléfono vibra. iPhone y los computadores no dejan vibrar desde una web. La alarma se programa al arrancar el reloj, así suena a su hora aunque Romodoro esté detrás de otras ventanas. Si la pestaña está escondida, el título parpadea y, con las notificaciones activadas, aparece un aviso del sistema. Todo se ajusta en «Ajustes de tiempo». Tras recargar la página con el reloj en marcha, el navegador no deja sonar nada hasta tocar la página una vez.
+
 ## Tipografías
 
 Karla para títulos y números, Inconsolata para el texto y Caveat solo en los post-it. Se cargan de Google Fonts.
