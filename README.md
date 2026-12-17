@@ -2,7 +2,7 @@
 
 Temporizador de enfoque estilo pomodoro (roiback + pomodoro) con tareas, notas tipo post-it, sonidos ambiente lo-fi, paisajes de fondo, una mascota que vive en la sala de relajación, pausas activas con ejercicios guiados y una sala de relajación con juegos (bloques, puzzle, memoria) y actividades tranquilas (respiración guiada, plástico de burbujas, piano de lluvia).
 
-Es un sitio estático: un solo `index.html` sin dependencias ni paso de compilación. Todo lo que guarda cada persona (tareas, notas, progreso, mascota, ajustes) vive en `localStorage` de su navegador.
+Es un sitio estático: un solo `index.html` sin dependencias ni paso de compilación. Todo lo que guarda cada persona (tareas, notas, progreso, mascota, ajustes) vive en `localStorage` de su navegador, salvo que se active la sincronización.
 
 ## Estructura
 
@@ -15,6 +15,7 @@ manifest.webmanifest    Permite instalarla como app (PWA)
 og.jpg                  Imagen al compartir el enlace
 vercel.json             Caché y cabeceras para Vercel
 bocetos/                Bocetos de diseño (no se publican, ver .vercelignore)
+supabase/               Guía y tabla para activar la sincronización (no se publica)
 ```
 
 ## Espacios
@@ -28,6 +29,11 @@ La app muestra un solo espacio a la vez. Se cambia con el menú superior (inferi
 Al terminar un enfoque aparece una pantalla para elegir: descansar, seguir enfocándote o, si es la hora, hacer la pausa activa. Progreso, mascota, paisaje, ajustes y atajos están en el botón de menú.
 
 Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
+
+## Registro y sincronización
+
+- **Registro:** está en «Progreso y registro». Guarda por día las tareas terminadas y los romodoros de cada una. Al día siguiente, las terminadas salen de la lista. Quitar de la lista una tarea ya trabajada no la borra del registro.
+- **Sincronización con el celular:** es opcional y viene apagada. Para activarla, sigue [supabase/README.md](supabase/README.md).
 
 ## Pausa activa
 
