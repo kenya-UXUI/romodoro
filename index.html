@@ -410,7 +410,13 @@ main{display:grid;align-items:center;padding:24px max(4vw,20px) 40px}
 .time b{font-size:26cqw}
 .dial svg{position:absolute;inset:0;width:100%;height:100%}
 .time{position:absolute;inset:6% 0 0;display:grid;place-content:center;justify-items:center}
-.popb{width:48px;height:48px;padding:0;display:grid;place-items:center}.popb[hidden]{display:none}
+.ghost.popb{width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center}.ghost.popb[hidden]{display:none}
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:60;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);width:max-content;max-width:250px;padding:8px 12px;border-radius:10px;background:#fdf6ef;color:#1c1514;font:500 13px/1.35 Inter,system-ui,sans-serif;text-align:center;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
+.tools [data-tip]::after{left:auto;right:0;transform:translate(0,-4px)}
+[data-tip]:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}.tools [data-tip]:focus-visible::after{transform:none}
+@media(hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.25s}.tools [data-tip]:hover::after{transform:none}}
+[data-tip][aria-expanded=true]::after,.notip [data-tip]::after{opacity:0!important;visibility:hidden!important}
 .popb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .run .popb{order:1}
 .popb[aria-pressed=true]{background:#fff;color:#1c1514}
@@ -424,6 +430,14 @@ main{display:grid;align-items:center;padding:24px max(4vw,20px) 40px}
 .go{color:#1c1514}
 .tk{display:none;margin:0;font:600 clamp(18px,2vw,24px)/1.3 Rubik,sans-serif;max-width:26ch;overflow-wrap:anywhere}
 .tk small{display:block;font:500 15px Inter,sans-serif;color:rgba(255,255,255,.84);margin-bottom:4px}
+.rcol{display:grid;gap:14px}
+.dato{border-radius:20px;padding:12px 14px 16px clamp(16px,2.2vw,22px);background:rgba(12,12,30,.42)}
+.dato p{margin:0}.dk{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:#ffe08a}
+.dk button{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;padding:0}.dk button:hover{background:rgba(255,255,255,.14)}
+.dk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt{font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);padding-right:8px;text-wrap:pretty}
+.dato .df{margin-top:8px;font:700 17px/1.3 Rubik,sans-serif;padding-right:8px;text-wrap:balance}
+#dx.in{animation:spin .45s ease-out}
 .lst{border-radius:24px;padding:clamp(16px,2.2vw,22px)}
 .tabs{display:flex;gap:4px;margin-bottom:14px}
 .tabs button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:none;color:rgba(255,255,255,.8);font:700 18px Rubik,sans-serif}
@@ -467,7 +481,7 @@ main{display:grid;align-items:center;padding:24px max(4vw,20px) 40px}
 .shade::after{content:'';position:absolute;inset:0;background:rgba(8,7,6,.5);opacity:0;transition:opacity .7s}
 .run .shade::after{opacity:1}
 .run .app{grid-template-rows:1fr}
-.run .head,.run .idle,.run .lst,.run .mnav{display:none}
+.run .head,.run .idle,.run .rcol,.run .mnav{display:none}
 .run .foc{grid-template-columns:minmax(0,1fr)}
 .run .dial{width:min(460px,80vw,56vh)}
 .run .time b{font-size:25.5cqw}.time.lg b,.run .time.lg b{font-size:21cqw}
@@ -556,10 +570,10 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
   <div class="logo"><svg class="mark" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#000" opacity=".22"/><circle cx="22" cy="24" r="16" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3.5"/><circle cx="22" cy="24" r="16" fill="none" stroke="var(--phase)" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 22 24)" style="transition:stroke .6s"/><g transform="translate(22 8)"><rect x="-1.2" y="-7.5" width="2.4" height="5.5" rx="1.2" fill="#3fae5a" stroke="#fff" stroke-width=".9"/><path d="M0 -4 L2.4 -1 L6.8 -2 L3.4 1.5 L5.3 5.3 L0 2.9 L-5.3 5.3 L-3.4 1.5 L-6.8 -2 L-2.4 -1 Z" fill="#3fae5a" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></g></svg><h1>Romodoro</h1></div>
   <nav class="nav" aria-label="Espacios"></nav>
   <div class="tools">
-    <div class="pop" id="snd"><button class="ic" id="sndbtn" aria-expanded="false" aria-controls="sndpop"><span id="sndic"></span><span class="sr">Sonido ambiente: <span id="sndname"></span></span></button>
+    <div class="pop" id="snd"><button class="ic" id="sndbtn" data-tip="Sonido ambiente" aria-expanded="false" aria-controls="sndpop"><span id="sndic"></span><span class="sr">Sonido ambiente: <span id="sndname"></span></span></button>
       <div class="panel" id="sndpop" hidden><div class="sndlist" id="sndlist" role="listbox" aria-label="Elegir sonido ambiente"></div>
         <div class="sndf"><button class="mute" id="mute" aria-pressed="false" aria-label="Silenciar"></button><label for="vol"><span class="sr">Volumen del ambiente</span><input id="vol" type="range" min="0" max="100" step="1"></label></div></div></div>
-    <div class="pop" id="menu"><button class="ic" id="menubtn" aria-expanded="false" aria-controls="menupop" aria-label="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="pop" id="menu"><button class="ic" id="menubtn" data-tip="Más opciones" aria-expanded="false" aria-controls="menupop" aria-label="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="panel" id="menupop" hidden>
         <button class="mi" id="progbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Progreso y registro<small id="pmini"></small></button>
         <details name="mp" id="synd" hidden><summary class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="10" rx="2"/><path d="M6 19h5"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg>Sincronizar<small id="synst"></small></summary><div class="mb" id="synb"></div></details>
@@ -598,10 +612,11 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
       <div class="time"><b id="clock">25:00</b></div>
     </div>
     <p class="tk" id="tk"></p>
-    <div class="ctrl"><button class="go" id="go">Empezar</button><button class="ghost" id="reset" hidden>Reiniciar</button><button class="ghost popb" id="popb" aria-pressed="false" aria-label="Reloj flotante" title="Reloj flotante: queda encima de tus otras ventanas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/></svg></button></div>
+    <div class="ctrl"><button class="go" id="go">Empezar</button><button class="ghost" id="reset" hidden>Reiniciar</button><button class="ghost popb" id="popb" aria-pressed="false" aria-label="Temporizador flotante" data-tip="Temporizador flotante&#10;Queda encima de tus otras ventanas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/></svg></button></div>
     <p class="mut idle" id="cyc"></p>
     <button class="ghost anext idle" id="anext"></button>
   </div>
+  <div class="rcol">
   <div class="lst glass">
     <div class="tabs" role="group" aria-label="Tareas y notas"><button data-tab="tp" aria-pressed="true">Tareas</button><button data-tab="np" aria-pressed="false">Notas</button><button class="nadd" id="nadd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva nota</button></div>
     <div id="tp">
@@ -615,6 +630,8 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
       <div class="ntoast" id="ntoast" role="status" hidden><span>Nota eliminada</span><button id="nundo">Deshacer</button></div>
       <p class="hint" id="nsample">Notas de ejemplo: escribe encima, cambia el color con la paleta o bórralas con la X.</p>
     </div>
+  </div>
+  <aside class="dato glass" id="dato" aria-label="Curiosidad y frase"><p class="dk"><span id="dk"></span><button id="dn" data-tip="Ver otra" aria-label="Ver otra curiosidad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg></button></p><div id="dx" aria-live="polite"><p class="dt" id="dt"></p><p class="df" id="df"></p></div></aside>
   </div>
 </section>
 <section class="sp end" id="end" aria-labelledby="endt" hidden>
@@ -721,6 +738,7 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
   </div></div>
 <div id="toy" hidden aria-hidden="true"></div>
 <div id="pet" hidden role="button" tabindex="0" aria-label="Tu mascota. Tócala para darle cariño."></div>
+<script src="dias.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -908,7 +926,7 @@ function restoreTm(tm){if(!tm||!LBL[tm.mode])return;
   if(tm.run&&tm.endAt<=Date.now()){if(tm.mode==='focus'){creditFocus();setMode(restMode());showSp('end')}else{mode=tm.mode;toFocus()}return}
   setMode(tm.mode);picked=!!tm.pk;if(tm.run){endAt=tm.endAt;left=Math.max(1,Math.ceil((endAt-Date.now())/1000));run=true;tid=setInterval(tick,250)}else if(tm.left>0)left=Math.min(tm.left,dur(mode));paint();saveTm();if(mode!=='focus')showSp(picked?'focus':run?'relax':left>=dur(mode)?'end':'focus')}
 function finish(){clearInterval(tid);run=false;
-  if(mode==='focus'){chime(true);creditFocus();S.held=0;setMode(restMode());showSp('end');$('#endt').focus({preventScroll:true})}
+  if(mode==='focus'){chime(true);creditFocus();dato(true);S.held=0;setMode(restMode());showSp('end');$('#endt').focus({preventScroll:true})}
   else{chime(false);toFocus();showSp('focus')}}
 const restMode=()=>mode!=='focus'?mode:S.cyc>=S.cfg.every?'long':'short';
 /* al descansar a mitad de un enfoque se guarda lo que faltaba (S.held) para retomarlo */
@@ -950,14 +968,25 @@ async function popOut(){if(FW){FW.close();return}if(fwAsk)return;fwAsk=true;let 
   d.getElementById('g').addEventListener('click',()=>{if(sp==='end'){startRest();showSp('relax')}else toggle()});
   /* la pestaña de atrás va más lenta; esta ventana está a la vista y lleva el pulso */
   w.setInterval(()=>{if(run)tick()},500);
-  w.addEventListener('pagehide',()=>{FW=null;$('#popb').setAttribute('aria-pressed',false)});
-  $('#popb').setAttribute('aria-pressed',true);popPaint();d.getElementById('g').focus()}
+  w.addEventListener('pagehide',()=>{FW=null;popBtn()});popBtn();popPaint();d.getElementById('g').focus()}
+function popBtn(){const b=$('#popb'),on=!!FW;b.setAttribute('aria-pressed',on);b.dataset.tip=on?'Cerrar el temporizador flotante':'Temporizador flotante\nQueda encima de tus otras ventanas'}
 function popPaint(){if(!FW)return;const g=k=>FW.document.getElementById(k),end=sp==='end',t=mode==='focus'&&S.tasks.find(x=>x.id===S.active&&isOpen(x)),n=S.cfg[mode];
   g('l').textContent=end?'Ahora toca soltar':t?t.t:LBL[mode];g('g').textContent=end?`Descansar ${n} ${n===1?'minuto':'minutos'}`:$('#go').textContent;
   g('r').parentNode.hidden=end;g('r').parentNode.style.display=end?'none':'';
   FW.document.body.style.setProperty('--p',mode==='focus'?'#ff7b69':'#74e08f');FW.document.body.style.backgroundImage=`linear-gradient(rgba(12,12,30,.62),rgba(12,12,30,.62)),url("${new URL(BG[bgi<0?0:bgi].f,location.href)}")`;popTime()}
 function popTime(){if(!FW)return;const c=FW.document.getElementById('c'),end=sp==='end';c.textContent=end?'Terminaste tu enfoque':fmt(left);c.className=end?'s':left>=6000?'lg':'';FW.document.getElementById('r').style.width=left/dur(mode)*100+'%'}
 $('#popb').hidden=!('documentPictureInPicture' in window);$('#popb').addEventListener('click',popOut);
+/* Esc esconde la ayuda emergente hasta que el cursor o el foco cambien de botón */
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.add('notip')});['pointerover','focusin'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest('[data-tip]'))document.body.classList.remove('notip')}));
+
+/* ---------- curiosidad y frase: primero la del día (dias.js); cambia al terminar cada enfoque ---------- */
+let datoI=0,datoD='';
+function dato(step){const d=new Date(),k=String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),h=(window.DIAS||{})[k],X=window.DATOS||[],n=X.length+(h?1:0);
+  if(datoD!==k){datoD=k;datoI=0}else if(step)datoI=(datoI+1)%Math.max(1,n);else if($('#dt').textContent)return;
+  $('#dato').hidden=!n;if(!n)return;const doy=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),i=h?datoI-1:datoI;
+  const x=i<0?h:[0,...X[(doy*5+i)%X.length]];$('#dk').textContent=i<0?`Un día como hoy, en ${x[0]}`:'¿Sabías que…?';$('#dt').textContent=x[1];$('#df').textContent=x[2];
+  if(step){const e=$('#dx');e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
+$('#dn').addEventListener('click',()=>dato(true));
 
 /* ---------- espacios ---------- */
 const SPACES=[['focus','Enfoque','<path d="M12 9v4.5l3 2"/><circle cx="12" cy="13.5" r="7.5"/><path d="M9.5 2.5h5"/>'],['activa','Pausa activa','<circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 2 8-2M12 10.5v5l-4 6M12 15.5l4 6"/>'],['relax','Relajación','<path d="M12 20c-5 0-8.5-3-8.5-8 4 0 7 2 8.5 5 1.5-3 4.5-5 8.5-5 0 5-3.5 8-8.5 8z"/><path d="M12 17c-2-3-2.2-7.5 0-11.5 2.2 4 2 8.5 0 11.5z"/>']];
@@ -1049,7 +1078,7 @@ $('#reg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!
 $('#regb').addEventListener('click',()=>openProg(true,true));
 
 /* el día cambia aunque la app quede abierta de noche */
-function rollDay(){if(S.day===today())return;S.day=today();S.hist=S.hist||{};S.count=S.hist[S.day]||0;S.cyc=0;save();renderTasks();paint()}
+function rollDay(){if(S.day===today())return;S.day=today();S.hist=S.hist||{};S.count=S.hist[S.day]||0;S.cyc=0;save();renderTasks();paint();dato()}
 
 /* ---------- sincronización opcional (Supabase) ----------
    Apagada mientras SYNC esté vacío. La clave publicable puede estar a la vista: quien protege los datos son las reglas de supabase/esquema.sql.
@@ -1698,7 +1727,7 @@ function start(d){
   S.tasks.forEach(t=>{if(t.done&&!t.f&&t.id>=10)t.f='-'});ySh=ySigs(yFlat());
   if(S.vol==null)S.vol=55;$('#vol').value=S.vol;sndUI();gsndUI();
   Object.keys(LIM).forEach(k=>{$('#c-'+k).value=S.cfg[k]});
-  if(!(Number.isInteger(S.bg)&&BG[S.bg]))S.bg=Math.floor(Math.random()*NAV);seasonBg();showBg(S.bg);
+  if(!(Number.isInteger(S.bg)&&BG[S.bg]))S.bg=Math.floor(Math.random()*NAV);seasonBg();showBg(S.bg);dato();
   renderTasks();renderNotes();newT(true);buildThumbs();pzNew();if(S.memBest&&!S.memBests){S.memBests={viajes:S.memBest}}if(MSETS[S.mset])mset=S.mset;memThemes();memNew();if(BREATH[S.bset])bset=S.bset;bsetUI();bubNew();sizeT();const tm0=S.tm;setMode('focus');showSp('focus');restoreTm(tm0);save();if(SYON){yUI();syncNow()}
   addEventListener('resize',sizeT);requestAnimationFrame(loop);
   window.claude?.hot?.snapshot?.(()=>S);
