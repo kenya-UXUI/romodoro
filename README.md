@@ -36,12 +36,17 @@ Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
 - **Paisaje:** se elige en el menú. «Navidad» trae nieve, que se puede apagar, y se mantiene en todos los espacios y con cualquier sonido. Se activa sola una vez por temporada, del 1 de diciembre al 6 de enero, y al terminar vuelve el paisaje anterior. Si la persona elige otro, se respeta. Las fechas están en `season()`.
 - **Temporizador flotante:** una ventana pequeña que queda encima de las demás. Usa Document Picture-in-Picture, disponible en Chrome y Edge de escritorio; en los demás navegadores el botón no aparece.
 
+## Tipografías
+
+Karla para títulos y números, Inconsolata para el texto y Caveat solo en los post-it. Se cargan de Google Fonts.
+
 ## Curiosidades y frases
 
 En Enfoque aparece qué pasó un día como hoy, con una frase que sale de esa historia. Al terminar cada enfoque, o con el botón de recargar, pasa a una curiosidad sin fecha. Se ocultan mientras te enfocas. Para cambiarlas, edita `dias.js`: `DIAS` usa la clave mes y día (`"1217"`) y `DATOS` no lleva fecha.
 
 ## Registro y sincronización
 
+- **Tareas:** cada una puede llevar estado (para después, por hacer, en curso, hecha, cancelada), prioridad, fecha y etiquetas. Todo es opcional: con escribir el nombre basta. Primero salen las vencidas y las de hoy, luego las demás por prioridad y fecha. Al empezar un enfoque, la tarea elegida pasa a «En curso». Los filtros y la búsqueda no se guardan al cerrar.
 - **Registro:** está en «Progreso y registro». Guarda por día las tareas terminadas y los romodoros de cada una. Al día siguiente, las terminadas salen de la lista. Quitar de la lista una tarea ya trabajada no la borra del registro.
 - **Sincronización con el celular:** es opcional y viene apagada. Para activarla, sigue [supabase/README.md](supabase/README.md).
 
