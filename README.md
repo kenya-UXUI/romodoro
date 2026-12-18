@@ -29,6 +29,8 @@ La app muestra un solo espacio a la vez. Se cambia con el menú superior (inferi
 
 Al terminar un enfoque aparece una pantalla para elegir: descansar, seguir enfocándote o, si es la hora, hacer la pausa activa. Progreso, mascota, paisaje, ajustes y atajos están en el botón de menú.
 
+La mascota (gatito o perrito) pasea por la sala de relajación y de vez en cuando juega sola con su pelota; mientras corre el enfoque, no juega. En el menú se elige su color, un accesorio (lazo, collar con cascabel o gorro navideño), su pelota (tenis, lana, playa o fútbol) y su nombre.
+
 Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
 
 ## Paisajes y temporizador flotante

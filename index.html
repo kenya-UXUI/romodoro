@@ -155,9 +155,15 @@ ul.list{list-style:none;margin:12px 0 0;padding:0}
 .pcolors button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 .pname{display:grid;gap:4px;font-size:13px;color:rgba(255,255,255,.8)}
 .pname input{font-size:16px;padding:8px 12px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff}
-.pname[hidden],.pcolors[hidden]{display:none}
+.pname[hidden],.pcolors[hidden],.pacw[hidden]{display:none}
+.pacw{display:grid;gap:4px;font-size:13px;color:rgba(255,255,255,.8)}
+.pacc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pacc button{display:grid;justify-items:center;gap:2px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:6px 2px;font-size:12px;font-weight:600;min-height:44px}
+.pacc button[aria-pressed=true]{background:#f6ece9;color:#1c1514}
+.pacc svg{width:40px;height:40px}
+.pacc .zz,.pacc .shut{display:none}
+.pacc .pb svg{width:30px;height:30px;margin:5px 0}
 .pkinds .zz{display:none}
-.pstat{margin:0;font-size:14px;color:rgba(255,255,255,.85)}
 #pet{position:absolute;left:0;top:0;width:76px;height:64px;z-index:40;cursor:pointer;transition:opacity .35s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #pet[hidden]{display:none}
 #pet.fade{opacity:0}
@@ -170,12 +176,12 @@ ul.list{list-style:none;margin:12px 0 0;padding:0}
 #pet.walk .fr{animation:step .28s ease-in-out infinite alternate}
 #pet.walk .bk{animation:step .28s ease-in-out infinite alternate-reverse}
 #pet.walk .bod{animation:bob .28s ease-in-out infinite alternate}
-#pet.run .fr{animation:step .14s ease-in-out infinite alternate}
-#pet.run .bk{animation:step .14s ease-in-out infinite alternate-reverse}
-#pet.run .bod{animation:bob .14s ease-in-out infinite alternate}
-#pet.run .head{transform:translateY(2px) rotate(6deg)}
-#pet.run .tail{animation:wag .35s ease-in-out infinite}
-#toy{position:absolute;left:0;top:0;width:28px;height:28px;z-index:39;cursor:pointer;transition:opacity .5s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#pet.dash .fr{animation:step .14s ease-in-out infinite alternate}
+#pet.dash .bk{animation:step .14s ease-in-out infinite alternate-reverse}
+#pet.dash .bod{animation:bob .14s ease-in-out infinite alternate}
+#pet.dash .head{transform:translateY(2px) rotate(6deg)}
+#pet.dash .tail{animation:wag .35s ease-in-out infinite}
+#toy{position:absolute;left:0;top:0;width:28px;height:28px;z-index:39;pointer-events:none;transition:opacity .5s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 #toy[hidden]{display:none}
 #toy.fade{opacity:0}
 #toy svg{width:100%;height:100%;display:block}
@@ -615,8 +621,9 @@ body:not(.run) .ainv{bottom:calc(92px + env(safe-area-inset-bottom))}}
         <details name="mp" id="petd"><summary class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="6" cy="10.5" r="1.9"/><circle cx="18" cy="10.5" r="1.9"/><circle cx="9.3" cy="6.5" r="1.9"/><circle cx="14.7" cy="6.5" r="1.9"/></svg>Tu mascota</summary>
           <div class="mb"><div class="pkinds" id="pkinds" role="group" aria-label="Elegir mascota"></div>
           <div class="pcolors" id="pcolors" role="group" aria-label="Color"></div>
-          <label class="pname" for="petname">Nombre<input id="petname" maxlength="16" autocomplete="off"></label>
-          <p class="pstat"><span id="petstat"></span> <span id="petlove"></span></p></div></details>
+          <div class="pacw" id="pacw"><span id="pacch">Accesorio</span><div class="pacc" id="pacc" role="group" aria-labelledby="pacch"></div></div>
+          <div class="pacw" id="pballw"><span id="pballh">Pelota</span><div class="pacc" id="pball" role="group" aria-labelledby="pballh"></div></div>
+          <label class="pname" for="petname">Nombre<input id="petname" maxlength="16" autocomplete="off"></label></div></details>
         <details name="mp"><summary class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="16" cy="9" r="1.3"/></svg>Paisaje</summary><div class="mb"><div class="lands" id="lands" role="group" aria-label="Elegir paisaje"></div><label class="snt" id="snt"><input type="checkbox" id="snowon">Nieve cayendo</label></div></details>
         <details name="mp"><summary class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Ajustes de tiempo</summary>
           <div class="mb"><div class="cfgg">
@@ -1337,28 +1344,46 @@ if(SYON){$('#synd').hidden=false;
 /* ---------- mascota ---------- */
 const PCOL={cat:[['Naranja','#f4a259','#d9822b','#fde6cf'],['Gris','#a3abb5','#7d8792','#eef0f2'],['Negro','#3d3839','#242021','#6b6364']],dog:[['Café','#b07a4f','#7f5433','#f2dcc2'],['Crema','#e6c595','#c29a62','#fff4e2'],['Manchas','#f4efe8','#5a4a40','#ffffff']]};
 const PNAMES={cat:'Miso',dog:'Toby'};
-function petSVG(k,ci){const [,c,d,b]=PCOL[k][ci%3];const eye=k==='cat'&&ci===2?'#f2c94c':'#2a1d1d';
-  const legs=`<g class="legs bk"><rect x="17" y="43" width="7" height="13" rx="3.5" fill="${d}"/><rect x="26" y="43" width="7" height="13" rx="3.5" fill="${c}"/></g><g class="legs fr"><rect x="40" y="43" width="7" height="13" rx="3.5" fill="${d}"/></g><g class="legs fr fr2"><rect x="49" y="43" width="7" height="13" rx="3.5" fill="${c}"/></g>`;
-  const zz=`<g class="zz" fill="#fff" font-family="Karla,system-ui,sans-serif" font-weight="700"><text x="58" y="12" font-size="10">z</text><text x="64" y="5" font-size="12">z</text><text x="70" y="-3" font-size="14">Z</text></g>`;
-  if(k==='cat')return `<svg viewBox="0 0 76 64" aria-hidden="true"><g class="flip"><g class="tail"><path d="M16 40C5 37 3 24 9 16" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/></g>${legs}<g class="bod"><ellipse cx="35" cy="40" rx="21" ry="12.5" fill="${c}"/><ellipse cx="38" cy="45" rx="13" ry="6" fill="${b}"/>${ci===0?`<path d="M24 30q3 6 0 12M31 28q3 7 0 14" stroke="${d}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}</g>
-    <g class="head"><path d="M46 20L47.5 6l8.5 9z" fill="${c}"/><path d="M48.5 17l.8-6.5 4 4.5z" fill="#ff9ec4"/><path d="M60 15l7-9 1.5 13z" fill="${c}"/><path d="M62.5 15l4-5 .6 6z" fill="#ff9ec4"/><circle cx="58" cy="26" r="13" fill="${c}"/><ellipse cx="58.5" cy="31" rx="6" ry="4" fill="${b}"/>
-    <g class="eyes"><ellipse cx="53.5" cy="24.5" rx="2" ry="2.7" fill="${eye}"/><ellipse cx="63" cy="24.5" rx="2" ry="2.7" fill="${eye}"/><circle cx="54.2" cy="23.6" r=".7" fill="#fff"/><circle cx="63.7" cy="23.6" r=".7" fill="#fff"/></g>
-    <g class="shut"><path d="M51.5 25q2 1.8 4 0M61 25q2 1.8 4 0" stroke="#2a1d1d" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
-    <path d="M58.3 29.3l-1.6-1.6h3.2z" fill="#ff8fa8"/><path d="M58.3 29.6q-1.6 2.2-3.2 1.2M58.3 29.6q1.6 2.2 3.2 1.2" stroke="#2a1d1d" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <circle cx="50.5" cy="29.5" r="2.2" fill="#ff9ec4" opacity=".55"/><circle cx="66.5" cy="29.5" r="2.2" fill="#ff9ec4" opacity=".55"/><path d="M47 28h-6M47 31l-5 2M70 28h6M70 31l5 2" stroke="${ci===2?'#8a8283':'#fff'}" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g>${zz}</g></svg>`;
-  return `<svg viewBox="0 0 76 64" aria-hidden="true"><g class="flip"><g class="tail"><path d="M15 36C8 32 8 26 11 22" stroke="${ci===2?d:c}" stroke-width="6" fill="none" stroke-linecap="round"/></g>${legs}<g class="bod"><ellipse cx="35" cy="40" rx="21" ry="12.5" fill="${c}"/><ellipse cx="38" cy="45" rx="13" ry="6" fill="${b}"/>${ci===2?`<ellipse cx="27" cy="35" rx="7" ry="5" fill="${d}"/><ellipse cx="42" cy="42" rx="4" ry="3" fill="${d}"/>`:''}</g>
-    <g class="head"><circle cx="57" cy="25" r="13" fill="${c}"/><ellipse cx="62" cy="31" rx="8" ry="6" fill="${b}"/><ellipse cx="47.5" cy="26" rx="5" ry="10" fill="${d}" transform="rotate(18 47.5 26)"/>${ci===2?`<ellipse cx="54" cy="20" rx="5" ry="4" fill="${d}"/>`:''}
-    <g class="eyes"><circle cx="56" cy="23" r="2.3" fill="#2a1d1d"/><circle cx="64" cy="23" r="2.3" fill="#2a1d1d"/><circle cx="56.8" cy="22.2" r=".8" fill="#fff"/><circle cx="64.8" cy="22.2" r=".8" fill="#fff"/></g>
-    <g class="shut"><path d="M53.8 23.5q2.2 1.8 4.4 0M61.8 23.5q2.2 1.8 4.4 0" stroke="#2a1d1d" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
-    <ellipse cx="66" cy="28.5" rx="2.6" ry="2" fill="#2a1d1d"/><path d="M66 30.5q-2 2.6-4.5 1.6M66 30.5q1.2 2 3 1.6" stroke="#2a1d1d" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M63.5 32.5q1 3 2.4 0z" fill="#ff7a8a"/>
-    <circle cx="53" cy="29" r="2.2" fill="#ff9ec4" opacity=".5"/></g>${zz}</g></svg>`}
+let PSN=0;
+const pmix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const PACC=[['none','Ninguno'],['bow','Lazo'],['bell','Collar'],['hat','Gorro']];
+function accSVG(a){return a==='bow'?'<g transform="translate(64.5 12.5) rotate(18)"><path d="M0 0L-6.5-3.8Q-8.2 0-6.5 3.8ZM0 0L6.5-3.8Q8.2 0 6.5 3.8Z" fill="#ff5c8a" stroke="#c2185b" stroke-width=".7" stroke-linejoin="round"/><circle r="2" fill="#e8336d" stroke="#c2185b" stroke-width=".6"/></g>'
+  :a==='bell'?'<path d="M41.5 34Q55 44.5 68.5 34" stroke="#e8434f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="55" cy="40.8" r="2.7" fill="#ffd23f" stroke="#b8860b" stroke-width=".6"/><path d="M53.6 41.6h2.8" stroke="#b8860b" stroke-width=".6" stroke-linecap="round"/>'
+  :a==='hat'?'<g transform="rotate(12 55 12)"><path d="M46.5 12.5Q53-7 67-4.5Q61.5 2.5 63.5 12.5Z" fill="#e23b3b" stroke="#a51d24" stroke-width=".7" stroke-linejoin="round"/><rect x="44.5" y="10.2" width="21" height="5" rx="2.5" fill="#fff" stroke="#d9dde5" stroke-width=".6"/><circle cx="67.3" cy="-4.6" r="2.9" fill="#fff" stroke="#d9dde5" stroke-width=".6"/></g>':''}
+function petSVG(k,ci,acc){const [,c,d,b]=PCOL[k][ci%3],u='pf'+(++PSN),O='#2b2240',F=`url(#${u}g)`,dark=k==='cat'&&ci===2,eye=dark?'#f2c94c':O,paw=dark?pmix(c,'#ffffff',.12):b;
+  const defs=`<defs><radialGradient id="${u}g" gradientUnits="userSpaceOnUse" cx="48" cy="16" r="52"><stop offset="0" stop-color="${pmix(c,'#ffffff',dark?.18:.3)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${pmix(c,d,.75)}"/></radialGradient>
+    <radialGradient id="${u}b"><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>
+    <filter id="${u}f" filterUnits="userSpaceOnUse" x="-12" y="-12" width="100" height="88"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${k==='cat'?3:8}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="p"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 -.2" result="s"/><feComposite in="s" in2="p" operator="in" result="t"/><feMerge><feMergeNode in="p"/><feMergeNode in="t"/></feMerge></filter>
+    <filter id="${u}s"><feGaussianBlur stdDeviation=".7"/></filter></defs>`;
+  const fur=`filter="url(#${u}f)"`;
+  const tail=k==='cat'?'M17 46C6 46 2.5 36 8 28':'M14 40C8 37 7.5 31 10.5 27';
+  const zz=`<g class="zz" fill="#fff" font-family="Karla,system-ui,sans-serif" font-weight="700"><text x="60" y="10" font-size="10">z</text><text x="66" y="3" font-size="12">z</text><text x="72" y="-5" font-size="14">Z</text></g>`;
+  const eyes=`<g class="eyes">${dark?`<circle cx="49" cy="26" r="2.7" fill="${eye}"/><circle cx="61" cy="26" r="2.7" fill="${eye}"/><circle cx="49" cy="26.2" r="1.4" fill="${O}"/><circle cx="61" cy="26.2" r="1.4" fill="${O}"/>`:`<circle cx="49" cy="26" r="2.4" fill="${eye}"/><circle cx="61" cy="26" r="2.4" fill="${eye}"/>`}<circle cx="49.8" cy="25.1" r=".85" fill="#fff"/><circle cx="61.8" cy="25.1" r=".85" fill="#fff"/></g>
+    <g class="shut"><path d="M46.6 25.6q2.4 2.4 4.8 0M58.6 25.6q2.4 2.4 4.8 0" stroke="${O}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+  const blush=`<g filter="url(#${u}s)"><ellipse cx="45" cy="31" rx="2.9" ry="1.8" fill="#ff8fb1" opacity=".8"/><ellipse cx="65" cy="31" rx="2.9" ry="1.8" fill="#ff8fb1" opacity=".8"/></g>`;
+  const mouth=`<path d="M52.3 31.2q1.35 1.9 2.7 0q1.35 1.9 2.7 0" stroke="${O}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const body=`<g class="tail"><path d="${tail}" stroke="${k==='dog'&&ci===2?d:F}" stroke-width="6.5" fill="none" stroke-linecap="round" ${fur}/></g>
+    <g class="legs bk"><ellipse cx="28" cy="55" rx="5" ry="3.8" fill="${pmix(c,d,.6)}" ${fur}/></g>
+    <g class="bod"><g ${fur}><ellipse cx="36" cy="41" rx="25" ry="16" fill="${F}"/><ellipse cx="44" cy="47" rx="15" ry="10" fill="url(#${u}b)"/>${k==='cat'&&ci===0?`<path d="M23 29q2.6 4 0 8M30 26.6q2.6 4.5 0 9M37.5 25.6q2 4 0 7.5" stroke="${d}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>`:''}${k==='dog'&&ci===2?`<ellipse cx="26" cy="35" rx="7" ry="5" fill="${d}"/><ellipse cx="37" cy="30.5" rx="4" ry="3" fill="${d}"/>`:''}</g></g>
+    <g class="legs bk"><ellipse cx="19.5" cy="54.3" rx="5.2" ry="3.9" fill="${paw}" ${fur}/></g><g class="legs fr"><ellipse cx="45" cy="54.3" rx="5.2" ry="3.9" fill="${paw}" ${fur}/></g><g class="legs fr fr2"><ellipse cx="54.5" cy="54.3" rx="5.2" ry="3.9" fill="${paw}" ${fur}/></g>`;
+  if(k==='cat')return `<svg viewBox="0 0 76 64" aria-hidden="true">${defs}<g class="flip">${body}
+    <g class="head"><g ${fur}><path d="M41 17.5L43 4.6q1-1.2 2.1-.3L53 11z" fill="${F}"/><path d="M59 11l7.9-6.7q1.1-.9 2.1.3l1.4 12.9z" fill="${F}"/>
+    <path d="M38.6 27.5l-2.8 1.6 3 .6-2.3 2.1 3.4-.1M71.4 27.5l2.8 1.6-3 .6 2.3 2.1-3.4-.1" fill="${F}"/>
+    <ellipse cx="55" cy="26" rx="17" ry="14.5" fill="${F}"/><ellipse cx="55" cy="33" rx="12" ry="8" fill="url(#${u}b)"/>${ci===0?`<path d="M52 13.4v3.6M55 12.6v4.6M58 13.4v3.6" stroke="${d}" stroke-width="1.9" stroke-linecap="round" opacity=".75"/>`:''}</g>
+    <path d="M44.4 13.2l.7-5.4 4.4 3.9zM62.3 11.7l4.4-3.9.7 5.4z" fill="#ff9ec4" opacity=".85" filter="url(#${u}s)"/>
+    ${eyes}${blush}<path d="M54 29.3h2l-1 1.2z" fill="#ff7f9e" stroke="#ff7f9e" stroke-width=".8" stroke-linejoin="round"/>${mouth}
+    <path d="M42 29.5h-5M42 31.5l-4.5 1.6M68 29.5h5M68 31.5l4.5 1.6" stroke="#fff" stroke-width=".6" stroke-linecap="round" opacity=".55"/>${accSVG(acc)}</g>${zz}</g></svg>`;
+  return `<svg viewBox="0 0 76 64" aria-hidden="true">${defs}<g class="flip">${body}
+    <g class="head"><g ${fur}><ellipse cx="55" cy="26" rx="16.5" ry="14.5" fill="${F}"/>${ci===2?`<ellipse cx="48" cy="21.5" rx="6" ry="5" fill="${d}"/>`:''}<ellipse cx="55" cy="33" rx="10" ry="7.5" fill="url(#${u}b)"/>
+    <ellipse cx="40.5" cy="27" rx="5" ry="10" fill="${pmix(d,c,.25)}" transform="rotate(15 40.5 27)"/><ellipse cx="69.5" cy="27" rx="5" ry="10" fill="${pmix(d,c,.25)}" transform="rotate(-15 69.5 27)"/></g>
+    ${eyes}${blush}<ellipse cx="55" cy="29.6" rx="2.7" ry="1.9" fill="${O}"/><circle cx="54.2" cy="29" r=".6" fill="#fff"/><path d="M54 32.6q1 3.2 2 0z" fill="#ff7a8a"/>${mouth}${accSVG(acc)}</g>${zz}</g></svg>`}
 const PET={el:$('#pet'),x:0,y:0,tx:0,ty:0,face:1,moving:false,act:null,until:0,raf:0,last:0,next:0,spot:null};
 /* en pantallas estrechas no cabe junto a un juego: espera en la lista de actividades */
 function petOn(){return sp==='relax'&&S.pet&&S.pet.kind!=='none'&&!(gtab&&innerWidth<=820)}
 function petEnter(){TOY.abort=true;TOY.on=false;TOY.el.hidden=true;PET.toy=PET.moving=PET.fast=false;PET.chase=PET.done=PET.jump=PET.spot=null;PET.until=0;if(petOn()){const a=petSpots().filter(petFree),p=a[Math.floor(Math.random()*a.length)]||petSpots()[0];if(p){PET.x=p.x;PET.y=p.y}PET.state='watch';PET.until=performance.now()+2500}petRender()}
 function petPlace(){PET.el.style.transform=`translate(${Math.round(PET.x)}px,${Math.round(PET.y-68)}px)`;PET.el.classList.toggle('left',PET.face<0)}
-function petState(st){['walk','run','sleep','watch','groom','bat','hop'].forEach(c=>PET.el.classList.toggle(c,c===st));PET.state=st;petStatus()}
-function petStatus(){if(!S.pet)return;const n=S.pet.name||PNAMES[S.pet.kind]||'Tu mascota',m={walk:'está paseando',sleep:'está echando una siesta',watch:'está mirando el reloj',groom:'se está acicalando',bat:'está jugando',hop:'está feliz',run:S.pet.kind==='cat'?'corre tras su bola de lana':'corre tras su pelota'}[PET.state]||'está descansando';
+function petState(st){['walk','dash','sleep','watch','groom','bat','hop'].forEach(c=>PET.el.classList.toggle(c,c===st));PET.state=st;petStatus()}
+function petStatus(){if(!S.pet)return;const n=S.pet.name||PNAMES[S.pet.kind]||'Tu mascota',m={walk:'está paseando',sleep:'está echando una siesta',watch:'está mirando el reloj',groom:'se está acicalando',bat:'está jugando',hop:'está feliz',dash:'corre tras su pelota'}[PET.state]||'está descansando';
   if($('#petstat'))$('#petstat').textContent=S.pet.kind==='none'?'Sin mascota por ahora.':petOn()?`${n} ${m}.`:`${n} te espera en la sala de relajación.`;if($('#petlove'))$('#petlove').textContent=S.pet.kind==='none'?'':`Cariño: ${S.pet.love||0}.`}
 function petSpots(){const out=[];for(const sel of ['#picker [data-g=breath]','#picker [data-g=tetris]','.console']){const e=$(sel);if(!e||!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.width<200)continue;const a=sel==='.console'?r.width*.5+90:100,b=r.width-a-(sel==='.console'?150:90);if(b<0)continue;for(let k=0;k<3;k++)out.push({x:r.left+scrollX+a+Math.random()*b,y:r.top+scrollY+2,act:k?'sit':'hop',sel})}
   return out}
@@ -1368,14 +1393,20 @@ function petGo(sp){PET.spot=sp;PET.tx=Math.max(0,Math.min(document.documentEleme
   PET.moving=true;PET.jump=null;petState('walk');petLoop()}
 const TOY={el:$('#toy'),x:0,y:0,vx:0,rot:0,on:false,raf:0,last:0,L:0,R:0,abort:false};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function toySVG(){return S.pet.kind==='cat'?'<svg viewBox="0 0 28 28"><path d="M22 20c3 2 4 5 2 7" stroke="#e8577a" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="tr"><circle cx="14" cy="14" r="11" fill="#ff7a9c"/><path d="M5 10c6 2 12 2 18-1M4 15c7 3 14 3 20-1M6 20c5 2 11 2 16-2M11 3.5c-3 6-3 15 0 21M17 3.5c3 7 3 15-1 21" stroke="#d94a72" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="9" rx="3" ry="1.8" fill="#fff" opacity=".45" transform="rotate(-30 10 9)"/></g></svg>':'<svg viewBox="0 0 28 28"><g class="tr"><circle cx="14" cy="14" r="11" fill="#d6ee4a"/><path d="M4.5 9c5 3 5 9 0 12M23.5 7c-5 3-5 11 0 14" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="9" rx="3" ry="1.8" fill="#fff" opacity=".45" transform="rotate(-30 10 9)"/></g></svg>'}
+const PBALL=[['tennis','Tenis'],['yarn','Lana'],['beach','Playa'],['soccer','Fútbol']];
+function ballSVG(m){const O='stroke="#2b2240" stroke-width="1.4"',hl='<ellipse cx="9.6" cy="8.4" rx="2.8" ry="1.6" fill="#fff" opacity=".5" transform="rotate(-30 9.6 8.4)"/>';
+  if(m==='yarn')return `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M22 20c3 2 4 5 2 7" stroke="#4a78d6" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="tr"><circle cx="14" cy="14" r="11" fill="#6f9cf0" ${O}/><path d="M5 10c6 2 12 2 18-1M4 15c7 3 14 3 20-1M6 20c5 2 11 2 16-2M11 3.5c-3 6-3 15 0 21M17 3.5c3 7 3 15-1 21" stroke="#3f68c4" stroke-width="1.3" fill="none" stroke-linecap="round"/>${hl}</g></svg>`;
+  if(m==='beach')return `<svg viewBox="0 0 28 28" aria-hidden="true"><g class="tr"><circle cx="14" cy="14" r="11" fill="#fff"/><path d="M14 14L14 3A11 11 0 0 1 23.53 8.5Z" fill="#ff5a5a"/><path d="M14 14L23.53 19.5A11 11 0 0 1 14 25Z" fill="#ffc93c"/><path d="M14 14L4.47 19.5A11 11 0 0 1 4.47 8.5Z" fill="#3fa0ef"/><circle cx="14" cy="14" r="11" fill="none" ${O}/><circle cx="14" cy="14" r="2.2" fill="#fff" stroke="#d9dde5" stroke-width=".6"/>${hl}</g></svg>`;
+  if(m==='soccer')return `<svg viewBox="0 0 28 28" aria-hidden="true"><g class="tr"><circle cx="14" cy="14" r="11" fill="#fff" ${O}/><path d="M14 10L14 3.4M17.8 12.76L24.08 10.72M16.35 17.24L20.23 22.58M11.65 17.24L7.77 22.58M10.2 12.76L3.92 10.72" stroke="#2b2240" stroke-width="1.1"/><polygon points="14,10 17.8,12.76 16.35,17.24 11.65,17.24 10.2,12.76" fill="#2b2240"/>${hl}</g></svg>`;
+  return `<svg viewBox="0 0 28 28" aria-hidden="true"><g class="tr"><circle cx="14" cy="14" r="11" fill="#d6ee4a" ${O}/><path d="M4.5 9c5 3 5 9 0 12M23.5 7c-5 3-5 11 0 14" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>${hl}</g></svg>`}
+function toySVG(){return ballSVG(S.pet.ball)}
 function toyPlace(){TOY.el.style.transform=`translate(${Math.round(TOY.x-14)}px,${Math.round(TOY.y-28)}px)`;const g=TOY.el.querySelector('.tr');if(g)g.setAttribute('transform',`rotate(${TOY.rot.toFixed(1)} 14 14)`)}
 function toyStep(ts){TOY.raf=0;const dt=Math.min(40,ts-(TOY.last||ts))/1000;TOY.last=ts;if(!TOY.on)return;
   TOY.x+=TOY.vx*dt;if(TOY.x<TOY.L){TOY.x=TOY.L;TOY.vx=Math.abs(TOY.vx)*.6}if(TOY.x>TOY.R){TOY.x=TOY.R;TOY.vx=-Math.abs(TOY.vx)*.6}
   TOY.rot+=TOY.vx*dt/11*57.3;TOY.vx*=Math.pow(.32,dt);if(Math.abs(TOY.vx)<6)TOY.vx=0;toyPlace();if(TOY.vx)TOY.raf=requestAnimationFrame(toyStep)}
 function toyKick(v){TOY.vx=v;TOY.last=0;if(!TOY.raf)TOY.raf=requestAnimationFrame(toyStep);if(ac&&!S.sfxOff)try{tone(S.pet.kind==='cat'?520:300,ac.currentTime,.12,.02,'triangle')}catch(e){}}
 const toyStopped=async()=>{while(TOY.on&&TOY.vx&&!TOY.abort)await wait(80)};
-function petChase(side){return new Promise(res=>{PET.fast=true;PET.chase=()=>Math.max(TOY.L-30,Math.min(TOY.R-50,TOY.x-(side>0?84:0)-side*-6));PET.done=()=>{PET.chase=null;PET.fast=false;res()};PET.moving=true;PET.jump=null;petState('run');PET.el.classList.add('walk');petLoop()})}
+function petChase(side){return new Promise(res=>{PET.fast=true;PET.chase=()=>Math.max(TOY.L-30,Math.min(TOY.R-50,TOY.x-(side>0?84:0)-side*-6));PET.done=()=>{PET.chase=null;PET.fast=false;res()};PET.moving=true;PET.jump=null;petState('dash');PET.el.classList.add('walk');petLoop()})}
 function toyHide(){TOY.el.classList.add('fade');setTimeout(()=>{if(!TOY.on){TOY.el.hidden=true;TOY.el.classList.remove('fade')}},500)}
 async function petToy(){const sel=PET.spot&&PET.spot.sel,e=sel&&$(sel);if(!e)return false;const r=e.getBoundingClientRect();
   const c=sel==='.console';TOY.L=r.left+scrollX+(c?r.width*.5+90:110);TOY.R=r.right+scrollX-(c?80:16);TOY.y=PET.y;TOY.on=true;TOY.abort=false;TOY.rot=0;TOY.el.innerHTML=toySVG();
@@ -1388,7 +1419,6 @@ async function petToy(){const sel=PET.spot&&PET.spot.sel,e=sel&&$(sel);if(!e)ret
     if(Math.abs(TOY.x-(PET.x+42))>60&&!TOY.abort)await petChase(TOY.x>PET.x+42?1:-1);
     PET.face=TOY.x>PET.x+42?1:-1;petPlace()}
   PET.toy=false;TOY.on=false;if(!TOY.abort){petState(Math.random()<.5?'groom':'watch');setTimeout(toyHide,4500)}else toyHide();PET.until=performance.now()+5000;return true}
-TOY.el.addEventListener('click',()=>{if(!TOY.on&&!TOY.el.hidden&&petOn()&&!(mode==='focus'&&run)){beepInit();TOY.on=true;const d=TOY.x>PET.x+42?1:-1;toyKick(d*260);PET.until=Infinity;petChase(d).then(()=>{TOY.on=false;petState('hop');petHearts(2);PET.until=performance.now()+4000;setTimeout(toyHide,4500)})}});
 function petArrive(){PET.moving=false;const a=PET.spot.act;const now=performance.now();
   if(a!=='nap'&&!(mode==='focus'&&run)&&!PET.toy&&Math.random()<.4&&PET.spot.sel){PET.until=Infinity;petToy();return}
   if(a==='hop'){petState('hop');setTimeout(()=>{if(PET.state==='hop')petState('watch')},950)}
@@ -1411,12 +1441,16 @@ function petVoice(){if(!ac||S.sfxOff)return;try{const t=ac.currentTime,o=ac.crea
 function petPet(){if(!petOn())return;beepInit();S.pet.love=(S.pet.love||0)+1;save();petVoice();petHearts(3);
   const wasNap=PET.state==='sleep';petState('hop');setTimeout(()=>{if(PET.state==='hop')petState(wasNap&&mode==='focus'&&run?'sleep':'watch')},950);if(!(mode==='focus'&&run))PET.until=performance.now()+5000}
 PET.el.addEventListener('click',petPet);PET.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();petPet()}});
-function petRender(){const p=S.pet;PET.el.hidden=!petOn();if(!petOn()||(TOY.el.innerHTML&&!PET.toy)){TOY.el.hidden=true}if(!petOn()){petStatus();petUI();return}PET.el.innerHTML=petSVG(p.kind,p.color||0);PET.el.setAttribute('aria-label',`${p.name||PNAMES[p.kind]}, tu mascota. Tócala para darle cariño.`);petPlace();petState(PET.state||'watch');petUI()}
-function petUI(){const p=S.pet;$('#pkinds').innerHTML=[['cat','Gatito'],['dog','Perrito'],['none','Ninguna']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${p.kind===k}">${k==='none'?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:38px"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':petSVG(k,k===p.kind?p.color||0:0)}<span>${n}</span></button>`).join('');
-  $('#pcolors').hidden=p.kind==='none';$('.pname').hidden=p.kind==='none';
+function petRender(){const p=S.pet;PET.el.hidden=!petOn();if(!petOn()||(TOY.el.innerHTML&&!PET.toy)){TOY.el.hidden=true}if(!petOn()){petStatus();petUI();return}PET.el.innerHTML=petSVG(p.kind,p.color||0,p.acc);PET.el.setAttribute('aria-label',`${p.name||PNAMES[p.kind]}, tu mascota. Tócala para darle cariño.`);petPlace();petState(PET.state||'watch');petUI()}
+function petUI(){const p=S.pet;$('#pkinds').innerHTML=[['cat','Gatito'],['dog','Perrito'],['none','Ninguna']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${p.kind===k}">${k==='none'?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:38px"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':petSVG(k,k===p.kind?p.color||0:0,k===p.kind?p.acc:'')}<span>${n}</span></button>`).join('');
+  $('#pcolors').hidden=p.kind==='none';$('.pname').hidden=p.kind==='none';$('#pacw').hidden=$('#pballw').hidden=p.kind==='none';
+  if(p.kind!=='none')$('#pball').innerHTML=PBALL.map(([m,n])=>`<button class="pb" data-b="${m}" aria-pressed="${(p.ball||'tennis')===m}">${ballSVG(m)}<span>${n}</span></button>`).join('');
+  if(p.kind!=='none')$('#pacc').innerHTML=PACC.map(([a,n])=>`<button data-a="${a}" aria-pressed="${(p.acc||'none')===a}">${petSVG(p.kind,p.color||0,a).replace('viewBox="0 0 76 64"','viewBox="35 -8 41 50"')}<span>${n}</span></button>`).join('');
   if(p.kind!=='none')$('#pcolors').innerHTML=PCOL[p.kind].map((c,i)=>`<button data-c="${i}" aria-pressed="${(p.color||0)===i}" aria-label="${c[0]}" title="${c[0]}" style="--c:${c[1]}"></button>`).join('');
   if(document.activeElement!==$('#petname'))$('#petname').value=p.name||'';$('#petname').placeholder=PNAMES[p.kind]||'';petStatus()}
-$('#pkinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k!==S.pet.kind){S.pet.kind=k;S.pet.color=0;if(k!=='none'&&(!S.pet.name||Object.values(PNAMES).includes(S.pet.name)))S.pet.name=PNAMES[k];save();PET.spot=null;PET.until=0;if(k!=='none'){const sp=petSpots()[0];if(sp){PET.x=sp.x;PET.y=sp.y}}petRender();petBrain()}});
+$('#pkinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k!==S.pet.kind){S.pet.kind=k;S.pet.color=0;TOY.el.hidden=true;if(k!=='none'&&(!S.pet.name||Object.values(PNAMES).includes(S.pet.name)))S.pet.name=PNAMES[k];save();PET.spot=null;PET.until=0;if(k!=='none'){const sp=petSpots()[0];if(sp){PET.x=sp.x;PET.y=sp.y}}petRender();petBrain()}});
+$('#pball').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.pet.ball=b.dataset.b;save();if(!TOY.el.hidden){TOY.el.innerHTML=toySVG();toyPlace()}petUI();$(`#pball [data-b=${b.dataset.b}]`).focus()});
+$('#pacc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.pet.acc=b.dataset.a==='none'?'':b.dataset.a;save();petRender();$(`#pacc [data-a=${b.dataset.a}]`).focus()});
 $('#pcolors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.pet.color=+b.dataset.c;save();petRender()});
 $('#petname').addEventListener('input',e=>{S.pet.name=e.target.value.trim();save();petStatus();PET.el.setAttribute('aria-label',`${S.pet.name||PNAMES[S.pet.kind]}, tu mascota. Tócala para darle cariño.`)});
 setInterval(petBrain,1500);
