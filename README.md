@@ -34,7 +34,7 @@ Los espacios se definen en `SPACES` y `VIEW`, y se cambian con `showSp()`.
 ## Paisajes y temporizador flotante
 
 - **Paisaje:** se elige en el menú. «Navidad» trae nieve, que se puede apagar, y se mantiene en todos los espacios y con cualquier sonido. Se activa sola una vez por temporada, del 1 de diciembre al 6 de enero, y al terminar vuelve el paisaje anterior. Si la persona elige otro, se respeta. Las fechas están en `season()`.
-- **Temporizador flotante:** una ventana pequeña que queda encima de las demás. Usa Document Picture-in-Picture, disponible en Chrome y Edge de escritorio; en los demás navegadores el botón no aparece.
+- **Temporizador flotante:** una ventana pequeña que queda encima de las demás. Usa Document Picture-in-Picture, disponible en Chrome y Edge de escritorio; en los demás navegadores de escritorio el botón está y, al pulsarlo, explica que hay que abrir Romodoro en Chrome o Edge. En teléfonos no aparece.
 
 ## Aviso al terminar
 
@@ -50,7 +50,7 @@ En Enfoque aparece qué pasó un día como hoy, con una frase que sale de esa hi
 
 ## Registro y sincronización
 
-- **Tareas:** cada una puede llevar estado (para después, por hacer, en curso, hecha, cancelada), prioridad, fecha y etiquetas. Todo es opcional: con escribir el nombre basta. Primero salen las vencidas y las de hoy, luego las demás por prioridad y fecha. Al empezar un enfoque, la tarea elegida pasa a «En curso». Los filtros y la búsqueda no se guardan al cerrar.
+- **Tareas:** cada una puede llevar estado (para después, por hacer, en curso, hecha, cancelada), prioridad y fecha. Todo es opcional: con escribir el nombre basta. Primero salen las vencidas y las de hoy, luego las demás por prioridad y fecha. Al empezar un enfoque, la tarea elegida pasa a «En curso». Los filtros y la búsqueda no se guardan al cerrar. El panel de tareas y notas se puede ocultar con el botón de su esquina y volver a mostrar junto a «Empezar»; cada dispositivo lo recuerda.
 - **Registro:** está en «Progreso y registro». Guarda por día las tareas terminadas y los romodoros de cada una. Al día siguiente, las terminadas salen de la lista. Quitar de la lista una tarea ya trabajada no la borra del registro.
 - **Sincronización con el celular:** es opcional y viene apagada. Para activarla, sigue [supabase/README.md](supabase/README.md).
 
